@@ -1,13 +1,3 @@
-## Objective
-
-Convert the normalized Chinook dataset into a dimensional model built for reads, deployed as a Raw → Clean → Mart
-pipeline in Databricks, and use it to answer six business questions.
-
-
-<!-- ─────────── new %md cell ─────────── -->
-
-## 1. Data flow
-
 
 ```
 
@@ -42,38 +32,6 @@ pipeline in Databricks, and use it to answer six business questions.
 | `Week5.clean` | typed, standardized, DQ-tagged | 11 tables |
 | `Week5.mart` | star schema for analysis | 4 dims + 1 fact + 1 aggregate |
 | views | one per business question | 6 views |
-
-<!-- ─────────── new %md cell ─────────── -->
-## 2. How to Run
-
-### Prerequisites
-
-- A Databricks workspace with Unity Catalog enabled
-- A running SQL warehouse or cluster
-- The 11 Chinook CSVs in a Unity Catalog volume
-- Permission to create schemas in the `Week5` catalog.
-- One notebook (`week5_chinook`) that contains all queries.
-
-
-**Run All**, top to bottom. The notebook creates its own schemas
-(`Week5.raw`, `Week5.clean`, `Week5.mart`) and runs in a few minutes on a small
-warehouse.
-
-Every table is built with `CREATE OR REPLACE`, so the notebook is safe to re-run —
-running it twice gives the same result as running it once, and Run All works from
-an empty catalog.
-
-### Run order
-
-| Section | Builds | Depends on |
-|---|---|---|
-| 0. Setup | 3 schemas | — |
-| 1. Raw | 11 tables | the CSV volume |
-| 2. Pre-cleaning analysis | nothing (read-only checks) | Raw |
-| 3. Clean | 11 tables | Raw |
-| 4. Mart | 4 dimensions, 1 fact, 1 aggregate | Clean |
-| 5. Views | 6 business-question views | Mart |
-| 6. Findings | nothing (markdown) | — |
 
 
 
