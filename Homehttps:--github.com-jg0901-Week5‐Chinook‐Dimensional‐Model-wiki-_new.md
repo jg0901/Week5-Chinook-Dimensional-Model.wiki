@@ -1,10 +1,3 @@
-# Overview
-
-Converts the normalised Chinook dataset into a star schema through a
-Raw → Clean → Mart pipeline in Databricks, and answers six business questions
-from it.
-
-## Purpose
 
 Chinook is an OLTP database: 11 tables in third normal form, built for writes.
 Answering a question like *"which genres generate the most revenue in each
