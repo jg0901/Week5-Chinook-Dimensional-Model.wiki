@@ -22,4 +22,3 @@ Chinook does not include cost data, so true profit margins cannot be calculated.
 derived: video media types are $1.99, everything else $0.99 — the only two
 price points in the dataset, confirmed in pre-cleaning analysis.
 
-
